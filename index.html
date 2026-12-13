@@ -92,15 +92,22 @@ mark{background:#f7e8c6;color:#7a5410;padding:1px 5px;border-radius:4px;font-wei
 footer{text-align:center;color:var(--muted);font-size:.78rem;padding:34px 16px 10px}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scrollbar-color:var(--gold) #ece5d6;scrollbar-width:thin}
+::selection{background:var(--gold2);color:var(--navy)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#ece5d6;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:8px;border:3px solid #ece5d6}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--navy2),var(--navy))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="top">
 <h1>📜 Atlas de História</h1>
 <p class="sub">Missão do Davi · 6º ano · Revisão completa do Capítulo 2 ao 17 (p. 23–203). Resumos por capítulo, flashcards e prova final que se renova a cada atualização.</p>
 <div class="chips"><span class="chip">16 capítulos</span><span class="chip">64 flashcards</span><span class="chip">Banco de 96 questões</span><span class="chip">Prova rotacional · 32 questões</span></div>
 </header>
-<nav>
+<nav aria-label="Seções do atlas">
 <button class="active" onclick="showSection('conteudos',this)">📚 Conteúdos</button>
 <button onclick="showSection('flashcards',this)">🧠 Flashcards</button>
 <button onclick="showSection('quiz',this)">✍️ Prova Final</button>
@@ -575,11 +582,11 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding:34px 16px 1
 <div class="exam-bar">
 <button class="btn-new" onclick="newExam()">🔄 Gerar nova prova</button>
 <span id="exam-info"></span>
-<span id="quiz-progress"></span>
+<span id="quiz-progress" aria-live="polite"></span>
 </div>
 <div id="quiz-container"></div>
 <button class="btn-finish" id="btn-finish" onclick="checkQuiz()">✅ Corrigir minha prova</button>
-<div id="quiz-result"></div>
+<div id="quiz-result" role="status" aria-live="polite"></div>
 <div id="perf"></div>
 <div class="history-box">
 <h3>📊 Suas últimas tentativas</h3>
@@ -665,7 +672,7 @@ const cards=[
 
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=b[i];b[i]=b[j];b[j]=t}return b}
 
-function renderCards(f){const box=document.getElementById('flashcard-container');box.innerHTML='';const list=cards.filter(c=>f==='all'||String(c.c)===f);list.forEach(c=>{const d=document.createElement('div');d.className='flashcard';d.innerHTML='<div class="flashcard-inner"><div class="flashcard-front"><span class="fc-tag">CAP. '+c.c+'</span>'+c.f+'</div><div class="flashcard-back"><span class="fc-tag">CAP. '+c.c+'</span>'+c.r+'</div></div>';d.addEventListener('click',()=>d.classList.toggle('flipped'));box.appendChild(d)});document.getElementById('fc-count').textContent=list.length+' cartões'}
+function renderCards(f){const box=document.getElementById('flashcard-container');box.innerHTML='';const list=cards.filter(c=>f==='all'||String(c.c)===f);list.forEach(c=>{const d=document.createElement('div');d.className='flashcard';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-pressed','false');d.setAttribute('aria-label','Flashcard do capítulo '+c.c+': '+c.f);d.innerHTML='<div class="flashcard-inner"><div class="flashcard-front"><span class="fc-tag">CAP. '+c.c+'</span>'+c.f+'</div><div class="flashcard-back"><span class="fc-tag">CAP. '+c.c+'</span>'+c.r+'</div></div>';const flip=()=>{d.classList.toggle('flipped');d.setAttribute('aria-pressed',d.classList.contains('flipped')?'true':'false')};d.addEventListener('click',flip);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});box.appendChild(d)});document.getElementById('fc-count').textContent=list.length+' cartões'}
 
 const bank=[
 {c:2,q:'Segundo Darwin, os seres vivos se transformam ao longo do tempo por:',o:['Seleção natural','Vontade própria','Magia dos deuses','Acaso sem nenhuma regra'],a:0},

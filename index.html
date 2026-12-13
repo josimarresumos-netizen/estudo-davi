@@ -1,192 +1,560 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Missão História 6º Ano - Davi</title>
-    <style>
-        :root { --bg: #f0f4f8; --primary: #1e3a8a; --secondary: #dc2626; --accent: #2563eb; --success: #16a34a; --text: #1f2937; --card-bg: #ffffff; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 50px; }
-        header { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 25px 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        header h1 { font-size: 1.8rem; margin-bottom: 5px; }
-        nav { display: flex; justify-content: center; background: var(--card-bg); padding: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; gap: 10px; flex-wrap: wrap; }
-        nav button { background: none; border: none; padding: 12px 20px; font-size: 1rem; cursor: pointer; color: var(--text); font-weight: 600; border-radius: 8px; transition: all 0.3s; }
-        nav button:hover { background: #e0e7ff; color: var(--primary); }
-        nav button.active { background: var(--primary); color: white; }
-        .container { max-width: 900px; margin: 25px auto; padding: 0 20px; }
-        .section { display: none; animation: fadeIn 0.4s ease-out; }
-        .section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .content-card { background: var(--card-bg); border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--accent); }
-        .content-card h2 { color: var(--primary); margin-bottom: 15px; font-size: 1.4rem; }
-        .content-card h3 { color: var(--secondary); margin: 20px 0 10px 0; font-size: 1.1rem; }
-        .content-card ul { margin-left: 25px; margin-bottom: 15px; }
-        .highlight { background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #92400e; }
-        .flashcard-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-        .flashcard { width: 100%; max-width: 350px; height: 220px; perspective: 1000px; cursor: pointer; }
-        .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
-        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
-        .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); font-size: 1.1rem; }
-        .flashcard-front { background: var(--accent); color: white; font-weight: 700; }
-        .flashcard-back { background: var(--card-bg); color: var(--text); transform: rotateY(180deg); border: 2px solid var(--accent); }
-        .quiz-question { background: var(--card-bg); padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        .quiz-question h3 { margin-bottom: 15px; font-size: 1.15rem; color: var(--primary); }
-        .quiz-option { display: block; background: #f3f4f6; padding: 14px; margin: 10px 0; border-radius: 8px; cursor: pointer; transition: 0.2s; border: 2px solid transparent; }
-        .quiz-option:hover { background: #e5e7eb; }
-        .quiz-option.selected { background: #dbeafe; border-color: var(--accent); }
-        .quiz-option.correct { background: #dcfce7; border-color: var(--success); }
-        .quiz-option.wrong { background: #fee2e2; border-color: var(--secondary); }
-        .btn-finish { background: var(--primary); color: white; border: none; padding: 14px 30px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: 700; width: 100%; margin-top: 10px; transition: 0.3s; }
-        .btn-finish:hover { background: #1e40af; }
-        .btn-finish:disabled { opacity: 0.6; cursor: not-allowed; }
-        #quiz-result { margin-top: 25px; font-size: 1.2rem; font-weight: 700; text-align: center; padding: 20px; border-radius: 12px; display: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão História 6º Ano - Davi</title>
+<style>
+:root{--bg:#f0f4f8;--primary:#1e3a8a;--secondary:#dc2626;--accent:#2563eb;--success:#16a34a;--text:#1f2937;--card-bg:#fff}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:50px}
+header{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:25px 20px;text-align:center;box-shadow:0 4px 6px rgba(0,0,0,.1)}
+header h1{font-size:1.8rem;margin-bottom:5px}
+nav{display:flex;justify-content:center;background:var(--card-bg);padding:10px;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0;z-index:100;gap:10px;flex-wrap:wrap}
+nav button{background:none;border:none;padding:12px 20px;font-size:1rem;cursor:pointer;color:var(--text);font-weight:600;border-radius:8px;transition:.3s}
+nav button:hover{background:#e0e7ff;color:var(--primary)}
+nav button.active{background:var(--primary);color:#fff}
+.container{max-width:900px;margin:25px auto;padding:0 20px}
+.section{display:none;animation:fadeIn .4s}.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.content-card{background:var(--card-bg);border-radius:12px;padding:25px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:5px solid var(--accent)}
+.content-card h2{color:var(--primary);margin-bottom:15px;font-size:1.4rem}
+.content-card h3{color:var(--secondary);margin:20px 0 10px;font-size:1.15rem}
+.content-card p{margin-bottom:12px;text-align:justify}
+.content-card ul{margin-left:25px;margin-bottom:15px}
+.content-card li{margin-bottom:8px}
+.highlight{background:#fef3c7;padding:2px 6px;border-radius:4px;font-weight:600;color:#92400e}
+.curiosity{background:#dbeafe;border-left:4px solid var(--accent);padding:12px 15px;margin:15px 0;border-radius:6px;font-style:italic}
+.flashcard-container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.flashcard{width:100%;max-width:350px;height:220px;perspective:1000px;cursor:pointer}
+.flashcard-inner{position:relative;width:100%;height:100%;text-align:center;transition:transform .6s;transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:25px;box-shadow:0 4px 12px rgba(0,0,0,.1);font-size:1.05rem}
+.flashcard-front{background:var(--accent);color:#fff;font-weight:700}
+.flashcard-back{background:var(--card-bg);color:var(--text);transform:rotateY(180deg);border:2px solid var(--accent)}
+.quiz-question{background:var(--card-bg);padding:25px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.quiz-question h3{margin-bottom:15px;font-size:1.1rem;color:var(--primary)}
+.quiz-option{display:block;background:#f3f4f6;padding:14px;margin:10px 0;border-radius:8px;cursor:pointer;transition:.2s;border:2px solid transparent}
+.quiz-option:hover{background:#e5e7eb}
+.quiz-option.selected{background:#dbeafe;border-color:var(--accent)}
+.quiz-option.correct{background:#dcfce7;border-color:var(--success)}
+.quiz-option.wrong{background:#fee2e2;border-color:var(--secondary)}
+.btn-finish{background:var(--primary);color:#fff;border:none;padding:14px 30px;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:700;width:100%;margin-top:10px;transition:.3s}
+.btn-finish:hover{background:#1e40af}
+.btn-finish:disabled{opacity:.6;cursor:not-allowed}
+#quiz-result{margin-top:25px;font-size:1.2rem;font-weight:700;text-align:center;padding:20px;border-radius:12px;display:none}
+</style>
 </head>
 <body>
-    <header>
-        <h1>🚀 Missão História: Rumo à Recuperação!</h1>
-        <p>Fala, Davi! Bora dominar esse conteúdo do 6º ano? Escolha uma aba abaixo.</p>
-    </header>
-    <nav>
-        <button class="active" onclick="showSection('conteudos', this)">📚 Conteúdos</button>
-        <button onclick="showSection('flashcards', this)">🧠 Flashcards</button>
-        <button onclick="showSection('quiz', this)">✍️ Avaliação</button>
-    </nav>
-    <div class="container">
-        <div id="conteudos" class="section active">
-            <div class="content-card">
-                <h2>🌍 1. As Primeiras Sociedades</h2>
-                <p>No começo, os humanos eram <strong>nômades</strong>. A grande mudança foi a <span class="highlight">Revolução Agrícola</span>: aprenderam a plantar e criar animais, tornando-se <strong>sedentários</strong> (com moradia fixa).</p>
-            </div>
-            <div class="content-card">
-                <h2>🏺 2. Mesopotâmia e Egito Antigo</h2>
-                <h3>Mesopotâmia</h3>
-                <ul><li>Ficava entre os rios <strong>Tigre e Eufrates</strong>.</li><li>Criaram a <strong>escrita cuneiforme</strong> (em placas de argila).</li><li><strong>Código de Hamurábi:</strong> "Olho por olho, dente por dente".</li></ul>
-                <h3>Egito Antigo</h3>
-                <ul><li>O rio <strong>Nilo</strong> era a vida. O <strong>Faraó</strong> era o rei e considerado um deus.</li><li>Construíram as <strong>Pirâmides</strong> e usavam a <strong>escrita hieroglífica</strong>.</li></ul>
-            </div>
-            <div class="content-card">
-                <h2>🏛️ 3. Grécia Antiga</h2>
-                <p>A Grécia era formada por <strong>Pólis</strong> (cidades-Estado) independentes.</p>
-                <ul><li><strong>Atenas:</strong> Famosa pela <strong>Democracia</strong>. <em>Atenção:</em> só votavam homens, adultos, livres e nascidos em Atenas.</li><li><strong>Esparta:</strong> Focada na guerra e disciplina militar.</li></ul>
-            </div>
-            <div class="content-card">
-                <h2>🦅 4. Roma Antiga</h2>
-                <h3>República e Sociedade</h3>
-                <ul><li><strong>Patrícios:</strong> Elite rica e poderosa.</li><li><strong>Plebeus:</strong> O povo comum, que lutou por direitos (Lei das Doze Tábuas).</li><li><strong>Revolta de Espártaco (73 a.C.):</strong> Escravo gladiador que liderou uma enorme revolta.</li></ul>
-                <h3>O Império e a Pax Romana</h3>
-                <ul><li><strong>Otávio Augusto</strong> foi o primeiro imperador, iniciando a <span class="highlight">Pax Romana</span> (paz, obras públicas e prosperidade).</li><li><strong>Romanização:</strong> Roma espalhava sua cultura e o <strong>latim</strong> (origem do português).</li></ul>
-            </div>
-            <div class="content-card">
-                <h2>✝️ 5. Cristianismo e Queda de Roma</h2>
-                <ul><li>Cristãos foram <strong>perseguidos</strong> no início por não adorarem o imperador.</li><li><strong>Édito de Milão (313 d.C.):</strong> Imperador Constantino deu liberdade de culto aos cristãos.</li><li><strong>Queda de Roma (476 d.C.):</strong> O Império do Ocidente caiu com as invasões dos <strong>povos germânicos</strong>, iniciando a Idade Média.</li></ul>
-            </div>
-            <div class="content-card">
-                <h2>🏰 6. Idade Média: Bizâncio, Feudalismo e Islã</h2>
-                <h3>Império Bizantino</h3>
-                <p>A parte <strong>Oriental</strong> sobreviveu por 1000 anos! Capital: <strong>Constantinopla</strong> (rica e no cruzamento de rotas comerciais).</p>
-                <h3>Feudalismo</h3>
-                <p>Sistema baseado na <strong>terra (feudo)</strong>. Sociedade: Clero, Nobreza e Servos. Os servos não eram escravos, mas estavam <strong>presos à terra</strong> e deviam obrigações (ex: corveia).</p>
-                <h3>Cultura Islâmica</h3>
-                <p>Surgiu na Península Arábica (séc. VII) com o profeta <strong>Maomé</strong>. Livro sagrado: <strong>Alcorão</strong>.</p>
-            </div>
-        </div>
-        <div id="flashcards" class="section">
-            <p style="text-align: center; margin-bottom: 25px; font-weight: 600; color: #4b5563;">💡 Clique no cartão para virar e ver a resposta!</p>
-            <div class="flashcard-container" id="flashcard-container"></div>
-        </div>
-        <div id="quiz" class="section">
-            <p style="margin-bottom: 25px; font-weight: 600; color: #4b5563;">📝 Responda com calma. O sistema corrige na hora!</p>
-            <div id="quiz-container"></div>
-            <button class="btn-finish" id="btn-finish" onclick="checkQuiz()">Verificar Minhas Respostas</button>
-            <div id="quiz-result"></div>
-        </div>
-    </div>
-    <script>
-        function showSection(sectionId, btnElement) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-            if(btnElement) btnElement.classList.add('active');
-        }
-        const flashcardsData = [
-            { q: "O que foi a Revolução Agrícola?", a: "Quando os humanos aprenderam a plantar e criar animais, tornando-se sedentários." },
-            { q: "Onde ficava a Mesopotâmia?", a: "Entre os rios Tigre e Eufrates. Lá surgiu a escrita cuneiforme." },
-            { q: "Quem era o Faraó no Egito?", a: "O rei supremo, considerado um deus na Terra." },
-            { q: "Quem podia votar na democracia de Atenas?", a: "Apenas homens, adultos, livres e nascidos em Atenas." },
-            { q: "Qual a diferença entre Patrícios e Plebeus?", a: "Patrícios eram a elite rica. Plebeus eram o povo comum que lutou por direitos." },
-            { q: "Quem foi Espártaco?", a: "Um escravo gladiador que liderou uma grande revolta contra Roma em 73 a.C." },
-            { q: "O que foi a Pax Romana?", a: "Um longo período de paz, estabilidade e prosperidade no Império Romano." },
-            { q: "O que foi o Édito de Milão (313 d.C.)?", a: "Lei que concedeu liberdade de culto aos cristãos, acabando com as perseguições." },
-            { q: "O que marcou a queda do Império Romano do Ocidente (476 d.C.)?", a: "As invasões dos povos germânicos, iniciando a Idade Média." },
-            { q: "O que era o Feudalismo?", a: "Sistema baseado na posse da terra (feudo) e no trabalho dos servos." },
-            { q: "O que era a 'corveia' no feudalismo?", a: "A obrigação do servo de trabalhar de graça nas terras do senhor feudal." },
-            { q: "Qual a capital do Império Bizantino?", a: "Constantinopla, cidade rica no cruzamento de rotas comerciais." }
-        ];
-        const fcContainer = document.getElementById('flashcard-container');
-        flashcardsData.forEach(card => {
-            const div = document.createElement('div');
-            div.className = 'flashcard';
-            div.innerHTML = `<div class="flashcard-inner"><div class="flashcard-front">${card.q}</div><div class="flashcard-back">${card.a}</div></div>`;
-            div.addEventListener('click', () => div.classList.toggle('flipped'));
-            fcContainer.appendChild(div);
-        });
-        const quizData = [
-            { q: "1. Qual mudança permitiu aos humanos fixar moradia (sedentarismo)?", options: ["Descoberta do fogo", "Revolução Agrícola", "Invenção da roda", "Escrita"], answer: 1 },
-            { q: "2. A escrita da Mesopotâmia, feita em argila, chamava-se:", options: ["Hieroglífica", "Alfabeto Fenício", "Cuneiforme", "Latim"], answer: 2 },
-            { q: "3. Na democracia de Atenas, quem era excluído?", options: ["Apenas estrangeiros", "Mulheres, escravos e estrangeiros", "Todos os pobres", "Ninguém"], answer: 1 },
-            { q: "4. Principal conquista dos plebeus na República Romana:", options: ["Escravizar patrícios", "Leis das Doze Tábuas (leis escritas)", "Fim do exército", "Proibição do comércio"], answer: 1 },
-            { q: "5. O que caracterizou a 'Pax Romana'?", options: ["Guerras constantes", "Estabilidade, obras públicas e prosperidade", "Abolição da escravidão", "Divisão imediata do império"], answer: 1 },
-            { q: "6. O Édito de Milão (313 d.C.) foi importante porque:", options: ["Proibiu o cristianismo", "Concedeu liberdade de culto aos cristãos", "Derrubou o imperador", "Criou o feudalismo"], answer: 1 },
-            { q: "7. A queda do Império Romano do Ocidente (476 d.C.) foi causada por:", options: ["Invasões dos povos germânicos", "Peste negra", "Revolta de Espártaco", "Descoberta da América"], answer: 0 },
-            { q: "8. No feudalismo, os servos eram:", options: ["Escravos vendáveis", "Camponeses livres das cidades", "Presos à terra, devendo obrigações ao senhor", "Donos dos castelos"], answer: 2 },
-            { q: "9. A capital do Império Bizantino era:", options: ["Roma", "Atenas", "Constantinopla", "Meca"], answer: 2 },
-            { q: "10. O livro sagrado do Islamismo é o:", options: ["Bíblia", "Torá", "Alcorão", "Vedas"], answer: 2 }
-        ];
-        const quizContainer = document.getElementById('quiz-container');
-        quizData.forEach((item, index) => {
-            const qDiv = document.createElement('div');
-            qDiv.className = 'quiz-question';
-            qDiv.innerHTML = `<h3>${item.q}</h3>`;
-            item.options.forEach((opt, optIndex) => {
-                const label = document.createElement('label');
-                label.className = 'quiz-option';
-                label.innerHTML = `<input type="radio" name="q${index}" value="${optIndex}" style="margin-right: 10px;"> ${opt}`;
-                label.addEventListener('click', () => {
-                    qDiv.querySelectorAll('.quiz-option').forEach(l => l.classList.remove('selected'));
-                    label.classList.add('selected');
-                });
-                qDiv.appendChild(label);
-            });
-            quizContainer.appendChild(qDiv);
-        });
-        function checkQuiz() {
-            let score = 0, answeredAll = true;
-            quizData.forEach((item, index) => {
-                const selected = document.querySelector(`input[name="q${index}"]:checked`);
-                const questionDiv = document.querySelectorAll('.quiz-question')[index];
-                if (!selected) { answeredAll = false; }
-                else {
-                    const selectedValue = parseInt(selected.value);
-                    const options = questionDiv.querySelectorAll('.quiz-option');
-                    options.forEach((opt, i) => {
-                        opt.classList.remove('correct', 'wrong');
-                        if (i === item.answer) opt.classList.add('correct');
-                    });
-                    if (selectedValue === item.answer) { score++; }
-                    else { options[selectedValue].classList.add('wrong'); }
-                }
-            });
-            if (!answeredAll) { alert("Ops, Davi! Você esqueceu de responder alguma pergunta."); return; }
-            const resultDiv = document.getElementById('quiz-result');
-            resultDiv.style.display = 'block';
-            if (score === quizData.length) { resultDiv.style.background = '#dcfce7'; resultDiv.style.color = '#166534'; resultDiv.innerHTML = `🎉 UAU! Você acertou ${score} de ${quizData.length}! Pronto para a prova!`; }
-            else if (score >= quizData.length / 2) { resultDiv.style.background = '#fef3c7'; resultDiv.style.color = '#92400e'; resultDiv.innerHTML = `👏 Muito bom! Acertou ${score} de ${quizData.length}. Revise os flashcards!`; }
-            else { resultDiv.style.background = '#fee2e2'; resultDiv.style.color = '#991b1b'; resultDiv.innerHTML = `💪 Vamos treinar mais! Acertou ${score} de ${quizData.length}. Volte aos resumos!`; }
-            document.getElementById('btn-finish').disabled = true;
-            document.getElementById('btn-finish').style.opacity = '0.6';
-        }
-    </script>
+<header>
+<h1>🚀 Missão História 6º Ano - Davi</h1>
+<p>Revisão completa da página 23 à 203 do seu livro. Bora gabaritar!</p>
+</header>
+<nav>
+<button class="active" onclick="showSection('conteudos',this)">📚 Conteúdos</button>
+<button onclick="showSection('flashcards',this)">🧠 Flashcards</button>
+<button onclick="showSection('quiz',this)">✍️ Avaliação</button>
+</nav>
+<div class="container">
+
+<div id="conteudos" class="section active">
+
+<div class="content-card">
+<h2>📖 Cap. 2 - Origens e dispersão dos seres humanos (p. 23)</h2>
+<p>Os cientistas estudam como os seres humanos surgiram usando <strong>fósseis</strong> (ossos petrificados) e <strong>vestígios arqueológicos</strong> (ferramentas, pinturas).</p>
+<h3>🔬 A teoria evolucionista</h3>
+<p>Proposta por <strong>Charles Darwin</strong> no livro "A Origem das Espécies" (1859). Diz que os seres vivos se transformam ao longo de milhões de anos por <span class="highlight">seleção natural</span>: os mais adaptados ao ambiente sobrevivem e passam suas características adiante.</p>
+<div class="curiosity">💡 Curiosidade: Humanos e macacos atuais NÃO vieram um do outro. Ambos têm um <strong>ancestral comum</strong> que viveu há milhões de anos na África.</div>
+<h3>🧬 A evolução do gênero Homo</h3>
+<ul>
+<li><strong>Homo habilis</strong> (~2,4 milhões de anos): primeiro a fazer ferramentas de pedra.</li>
+<li><strong>Homo erectus</strong> (~1,8 milhões de anos): primeiro a <strong>sair da África</strong> e a usar o <strong>fogo</strong>.</li>
+<li><strong>Homo neanderthalensis</strong> (~400 mil anos): viveu na Europa, corpo robusto, cuidava dos doentes.</li>
+<li><strong>Homo sapiens</strong> (~300 mil anos): nossa espécie. Desenvolveu linguagem complexa e arte.</li>
+</ul>
+<h3>🌍 Da África para o mundo</h3>
+<p>Os primeiros humanos saíram da África há cerca de <strong>70 mil anos</strong> e foram ocupando a Ásia, Europa e, muito depois, a América.</p>
+<h3>🦣 A chegada à América</h3>
+<p>Existem várias teorias sobre como os humanos chegaram aqui:</p>
+<ul>
+<li><strong>Teoria de Clóvis</strong>: teriam vindo pelo Estreito de Bering (Alasca) há ~13 mil anos, seguindo mamutes.</li>
+<li><strong>Teoria de Monte Verde</strong> (Chile): sítio com ~14 mil anos, sugerindo rota pelo litoral.</li>
+<li><strong>Teoria de Niède Guidon</strong> (Brasil): no Piauí, em <span class="highlight">São Raimundo Nonato</span>, há vestígios de até <strong>50 mil anos</strong> — o que mudaria tudo o que se sabia!</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>🔥 Cap. 3 - Modos de vida dos primeiros grupos (p. 34)</h2>
+<h3>🪨 O Paleolítico (Idade da Pedra Lascada)</h3>
+<ul>
+<li>Humanos <strong>nômades</strong>: viviam mudando de lugar em busca de comida.</li>
+<li>Eram <strong>caçadores-coletores</strong>: caçavam animais, pescavam, coletavam frutas e raízes.</li>
+<li>Descoberta do <strong>fogo</strong>: aquecia, espantava animais, cozinhava, iluminava.</li>
+<li><strong>Arte rupestre</strong>: pinturas em cavernas (como em Lascaux, França, e <strong>Serra da Capivara</strong>, no Piauí).</li>
+</ul>
+<h3>🌾 O Neolítico (Idade da Pedra Polida) e a Revolução Agrícola</h3>
+<p>A grande virada da história humana! Os humanos aprenderam a <span class="highlight">plantar e criar animais</span>.</p>
+<ul>
+<li>Viraram <strong>sedentários</strong>: construíram casas fixas, formaram aldeias.</li>
+<li><strong>Domesticação</strong> de animais (cão, ovelha, cabra, boi).</li>
+<li>Invenção da <strong>cerâmica</strong> (potes para guardar comida e água).</li>
+<li>Primeiros <strong>tecidos</strong> de fibras vegetais.</li>
+</ul>
+<h3>⚙️ A Idade dos Metais</h3>
+<ul>
+<li><strong>Cobre</strong> → <strong>Bronze</strong> (cobre + estanho) → <strong>Ferro</strong>.</li>
+<li>Ferramentas mais resistentes = mais produção = mais gente.</li>
+</ul>
+<h3>🏙️ O nascimento das cidades, do Estado e da escrita</h3>
+<p>Com excedente de comida, algumas pessoas puderam fazer outras coisas (artesanato, comércio, governo). Surgiram:</p>
+<ul>
+<li><strong>Cidades</strong> (como Ur, na Mesopotâmia).</li>
+<li><strong>Estado</strong>: organização política com governantes, leis e exército.</li>
+<li><strong>Escrita</strong> (~3500 a.C.): para registrar comércio, leis, religião.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>🇧🇷 Cap. 4 - Povos do atual território brasileiro (p. 49)</h2>
+<h3>🐚 Os povos dos sambaquis</h3>
+<p>Viviam no litoral há milhares de anos. Construíam os <strong>sambaquis</strong>: enormes montes feitos de <span class="highlight">conchas, ossos de peixes e restos de comida</span>. Alguns têm mais de 30 metros de altura!</p>
+<ul>
+<li>Eram excelentes pescadores.</li>
+<li>Faziam adornos de concha e osso.</li>
+<li>Enterravam seus mortos nos sambaquis.</li>
+</ul>
+<h3>🏺 Os povos ceramistas</h3>
+<p>Desenvolveram a cerâmica com técnicas avançadas. Destaque para a <strong>cultura Marajoara</strong> (Ilha de Marajó, PA), com vasos decorados com pinturas geométricas coloridas.</p>
+<h3>🦴 Lagoa Santa (Minas Gerais)</h3>
+<p>Lugar onde foi encontrado o crânio de <strong>Luzia</strong>, uma das mulheres mais antigas das Américas (~12 mil anos). Mostra que os primeiros americanos tinham traços diferentes dos indígenas atuais.</p>
+<h3>🎨 São Raimundo Nonato (Piauí)</h3>
+<p>Parque Nacional da Serra da Capivara. A arqueóloga <strong>Niède Guidon</strong> encontrou pinturas rupestres e vestígios de fogueiras com até <strong>50 mil anos</strong>. Se confirmado, muda a história da ocupação da América!</p>
+</div>
+
+<div class="content-card">
+<h2>🌎 Cap. 5 - Mesoamérica e Andes (p. 55)</h2>
+<h3>🌽 Os Maias</h3>
+<p>Viveram no sul do México, Guatemala e Honduras. Eram organizados em <strong>cidades-Estado</strong> independentes (como Tikal e Chichén Itzá).</p>
+<ul>
+<li><strong>Matemática</strong>: inventaram o <span class="highlight">número zero</span> antes dos europeus.</li>
+<li><strong>Astronomia</strong>: calendários super precisos (o solar tinha 365 dias, quase igual ao nosso).</li>
+<li>Construíram pirâmides de pedra (templos).</li>
+<li>Cultivavam milho, feijão, abóbora.</li>
+<li>Por volta do ano 900, muitas cidades foram abandonadas (causas discutidas: seca, guerras, superpopulação).</li>
+</ul>
+<h3>🦅 Os Astecas</h3>
+<p>Fundaram <strong>Tenochtitlán</strong> (hoje Cidade do México) em uma ilha no lago Texcoco. Era uma cidade enorme, com canais, mercados e templos.</p>
+<ul>
+<li>Império guerreiro que cobrava impostos dos povos dominados.</li>
+<li>Religião com sacrifícios humanos (acreditavam que os deuses precisavam de sangue para manter o mundo).</li>
+<li>Foram derrotados pelos espanhóis em 1521.</li>
+</ul>
+<h3>🏔️ Os Incas</h3>
+<p>Maior império da América do Sul, com capital em <strong>Cusco</strong> (Peru). Estendia-se por 4 mil km ao longo dos Andes.</p>
+<ul>
+<li>Construíram <strong>Machu Picchu</strong>, cidade no alto das montanhas.</li>
+<li>Rede de estradas de pedra com correios a pé (chasquis).</li>
+<li><strong>Quipus</strong>: cordões com nós para registrar números e informações (não tinham escrita tradicional).</li>
+<li>Cultivavam batata, milho, quinoa em terraços nas montanhas.</li>
+<li>Foram conquistados pelos espanhóis em 1533.</li>
+</ul>
+<h3>🗿 Chavín de Huantar</h3>
+<p>Uma das civilizações mais antigas dos Andes (~900 a.C.). Centro religioso com esculturas de pedra representando seres misturando humanos e animais (como o "Lanzón").</p>
+</div>
+
+<div class="content-card">
+<h2>🏺 Cap. 6 - A terra entre rios: Mesopotâmia (p. 68)</h2>
+<p>O nome significa "terra entre rios": <span class="highlight">Tigre e Eufrates</span>, no atual Iraque. Foi ali que surgiram as primeiras cidades e a escrita.</p>
+<h3>📜 Os Sumérios</h3>
+<ul>
+<li>Criaram as primeiras cidades-Estado: <strong>Ur, Uruk, Lagash</strong>.</li>
+<li>Inventaram a <strong>escrita cuneiforme</strong> (em tábuas de argila com estilete em forma de cunha).</li>
+<li>Construíram <strong>zigurates</strong>: templos em forma de pirâmide com degraus.</li>
+</ul>
+<h3>⚔️ Os Impérios da Mesopotâmia</h3>
+<ul>
+<li><strong>Império Acádio</strong> (~2300 a.C.): primeiro império da história, unificou as cidades sumérias.</li>
+<li><strong>Império Babilônico</strong>: o rei <strong>Hamurábi</strong> criou um dos primeiros códigos de leis escritas. Famoso por "olho por olho, dente por dente" (Lei de Talião) — mas a punição variava conforme a classe social.</li>
+<li><strong>Império Assírio</strong>: guerreiros cruéis, usavam armas de ferro.</li>
+<li><strong>Novo Império Babilônico</strong>: rei Nabucodonosor construiu os Jardins Suspensos da Babilônia.</li>
+</ul>
+<h3>🌾 A vida na Mesopotâmia</h3>
+<p>Nas aldeias: camponeses cultivavam cevada, trigo, tâmaras. Nas cidades: artesãos, comerciantes, sacerdotes, escribas. A sociedade era <strong>desigual</strong>: no topo, o rei e os sacerdotes; embaixo, escravos (geralmente prisioneiros de guerra).</p>
+<h3>🙏 Religião politeísta</h3>
+<p>Acreditavam em <strong>vários deuses</strong> ligados à natureza (deus da chuva, do sol, da guerra). Os zigurates eram a "casa" dos deuses na Terra.</p>
+</div>
+
+<div class="content-card">
+<h2>✡️ Cap. 7 - Hebreus, fenícios e persas (p. 79)</h2>
+<h3>📖 Os Hebreus</h3>
+<p>Povo seminômade do Oriente Médio. Grande contribuição: o <span class="highlight">monoteísmo</span> (acreditar em <strong>um só Deus</strong>), base do judaísmo, cristianismo e islamismo.</p>
+<ul>
+<li><strong>Abraão</strong>: considerado o patriarca, recebeu de Deus a promessa de uma terra (Canaã).</li>
+<li><strong>Moisés</strong>: liderou o <strong>Êxodo</strong> (saída do Egito) e recebeu os <strong>Dez Mandamentos</strong> no Monte Sinai.</li>
+<li><strong>Reis Davi e Salomão</strong>: período de esplendor. Salomão construiu o <strong>Templo de Jerusalém</strong>.</li>
+<li><strong>Diáspora</strong>: após invasões (assírios, babilônios, romanos), os judeus se espalharam pelo mundo.</li>
+<li>Livro sagrado: <strong>Torá</strong> (parte da Bíblia judaica).</li>
+</ul>
+<h3>⛵ Os Fenícios</h3>
+<p>Viviam no litoral do atual Líbano. Eram os <strong>grandes navegadores e comerciantes</strong> da Antiguidade.</p>
+<ul>
+<li>Cidades-Estado: <strong>Tiro e Sidon</strong>.</li>
+<li>Fabricavam um corante roxo muito valioso (púrpura) extraído de um molusco.</li>
+<li>Maior contribuição: o <span class="highlight">alfabeto fenício</span> (22 letras) — base do alfabeto grego, que originou o nosso!</li>
+</ul>
+<h3>👑 Os Persas</h3>
+<p>Formaram o <strong>maior império</strong> da Antiguidade, do Egito à Índia.</p>
+<ul>
+<li>Rei <strong>Dario I</strong> organizou o império em províncias (sátrapas) e construiu a <strong>Estrada Real</strong> (2.700 km) com correios a cavalo.</li>
+<li>Eram <strong>tolerantes</strong>: respeitavam a religião e os costumes dos povos dominados (ao contrário dos assírios).</li>
+<li>Religião: <strong>zoroastrismo</strong> (deus do bem vs. deus do mal).</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>🐉 Cap. 8 - China e Índia na Antiguidade (p. 90)</h2>
+<h3>🇨🇳 A antiga civilização chinesa</h3>
+<p>Desenvolveu-se às margens dos rios <strong>Amarelo (Huang Ho)</strong> e <strong>Azul (Yang-Tsé)</strong>.</p>
+<ul>
+<li><strong>Dinastias</strong>: famílias que governavam por séculos. Destaque para <strong>Shang</strong> (bronze, escrita), <strong>Zhou</strong> (filosofia), <strong>Qin</strong> (unificou a China, começou a Grande Muralha) e <strong>Han</strong> (expansão, Rota da Seda).</li>
+<li><strong>Confúcio</strong>: filósofo que ensinou respeito aos mais velhos, educação e harmonia social.</li>
+<li>Invenções que mudaram o mundo: <span class="highlight">papel, pólvora, bússola, seda</span>.</li>
+<li>Construíram a <strong>Grande Muralha</strong> para proteger invasões do norte.</li>
+</ul>
+<h3>🇮🇳 A antiga civilização indiana</h3>
+<p>Desenvolveu-se nos vales dos rios <strong>Indo e Ganges</strong>.</p>
+<ul>
+<li><strong>Período védico</strong>: chegada dos arianos, formação da sociedade.</li>
+<li><strong>Sistema de castas</strong>: divisão social rígida e hereditária (brâmanes/sacerdotes, xatrias/guerreiros, vaixias/comerciantes, sudras/trabalhadores). Fora das castas: os "intocáveis".</li>
+<li><strong>Hinduísmo</strong>: religião com muitos deuses (Brahma, Vishnu, Shiva), crença em reencarnação e carma.</li>
+<li><strong>Budismo</strong>: fundado por <strong>Siddhartha Gautama (Buda)</strong> (~560 a.C.). Ensinava que o sofrimento vem do desejo e que se alcança o nirvana (paz interior) pelo caminho do meio.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>🏛️ Cap. 9 - Egito: a civilização do Nilo (p. 104)</h2>
+<p>O historiador grego Heródoto disse: <em>"O Egito é uma dádiva do Nilo"</em>. Sem o rio, não haveria Egito.</p>
+<h3>🌊 O rio Nilo</h3>
+<ul>
+<li>Todos os anos o Nilo <strong>transbordava</strong>, deixando uma camada de <strong>limo</strong> (terra fértil) nas margens.</li>
+<li>Os egípcios criaram técnicas de irrigação (canais, diques) para aproveitar a água.</li>
+<li>Cultivavam trigo, cevada, linho (para tecidos), papiro (para escrever).</li>
+</ul>
+<h3>👑 O Faraó</h3>
+<p>O rei do Egito era considerado um <span class="highlight">deus vivo</span>, filho do deus Sol (Rá). Tinha poder absoluto sobre tudo: política, religião, exército, economia.</p>
+<h3>🔺 As Pirâmides</h3>
+<p>Eram <strong>túmulos dos faraós</strong>. A maior é a de <strong>Quéops</strong> (146 metros de altura). Eram construídas por trabalhadores livres (não só escravos) durante a cheia do Nilo, quando não havia trabalho no campo.</p>
+<h3>✍️ A escrita egípcia</h3>
+<ul>
+<li><strong>Hieróglifos</strong>: escrita sagrada com desenhos (usada em templos e túmulos).</li>
+<li><strong>Demótica</strong>: escrita simplificada para o dia a dia.</li>
+<li><strong>Papiro</strong>: folha feita de uma planta, usada como "papel".</li>
+<li>A <strong>Pedra de Roseta</strong> (encontrada por Napoleão) permitiu decifrar os hieróglifos.</li>
+</ul>
+<h3>⚰️ A religião e o mundo dos mortos</h3>
+<ul>
+<li>Eram <strong>politeístas</strong>: adoravam muitos deuses (Rá, Osíris, Ísis, Anúbis).</li>
+<li>Acreditavam na <strong>vida após a morte</strong>: por isso <strong>mumificavam</strong> os corpos.</li>
+<li>O coração era pesado na balança contra a pena da verdade (deusa Maat). Se fosse puro, a alma ia para o paraíso.</li>
+<li><strong>Livro dos Mortos</strong>: guia com feitiços para ajudar o morto na viagem ao além.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>👑 Cap. 10 - Núbia e o Reino de Cuxe (p. 115)</h2>
+<p>Ao sul do Egito, no atual Sudão, desenvolveu-se uma das civilizações mais poderosas da África antiga.</p>
+<h3>Kerma e Napata</h3>
+<ul>
+<li><strong>Kerma</strong> (~2500 a.C.): primeira grande cidade núbia, rival do Egito.</li>
+<li><strong>Napata</strong>: capital do Reino de Cuxe. Os cuxitas chegaram a <strong>conquistar o Egito</strong> e governar como faraós (25ª dinastia) por quase 100 anos!</li>
+</ul>
+<h3>A civilização de Méroe</h3>
+<ul>
+<li>Capital: <strong>Méroe</strong>, famosa por suas pirâmides (menores e mais íngremes que as egípcias).</li>
+<li>Eram grandes produtores de <strong>ferro</strong>.</li>
+<li>As mulheres tinham muito poder: as <strong>candaces</strong> (rainhas-mães) governavam e comandavam exércitos.</li>
+<li>Criaram a <strong>escrita meroítica</strong> (ainda não totalmente decifrada).</li>
+</ul>
+<div class="curiosity">💡 A Núbia prova que a África antiga tinha civilizações tão complexas quanto as da Europa e Ásia.</div>
+</div>
+
+<div class="content-card">
+<h2>🏺 Cap. 11 - Grécia Antiga: sociedade e política (p. 126)</h2>
+<p>A Grécia era formada por <strong>pólis</strong> (cidades-Estado independentes), cada uma com seu governo, leis e exército. As duas mais famosas foram <span class="highlight">Esparta e Atenas</span>.</p>
+<h3>⚔️ Esparta</h3>
+<ul>
+<li>Sociedade <strong>militarista</strong>: o objetivo era formar guerreiros fortes.</li>
+<li>Governo: <strong>oligarquia</strong> (poucos governavam) — dois reis + conselho de anciãos.</li>
+<li>Educação: meninos saíam de casa aos 7 anos para treinamento militar. Aos 30 viravam cidadãos-soldados.</li>
+<li>Mulheres espartanas tinham mais liberdade que em outras pólis (praticavam esportes).</li>
+<li>Base econômica: trabalho dos <strong>hilotas</strong> (servos conquistados).</li>
+</ul>
+<h3>🏛️ Atenas</h3>
+<ul>
+<li>Berço da <strong>democracia</strong> (do grego <em>demos</em> = povo + <em>kratos</em> = poder).</li>
+<li><strong>Clístenes</strong> (~508 a.C.) é considerado o "pai da democracia".</li>
+<li><strong>Péricles</strong> (séc. V a.C.) levou Atenas ao auge cultural e político.</li>
+<li>Os cidadãos se reuniam na <strong>Ágora</strong> (praça pública) para votar as leis diretamente.</li>
+</ul>
+<div class="curiosity">⚠️ Mas atenção, Davi: a democracia ateniense era LIMITADA. Só podiam votar <strong>homens, adultos, livres e nascidos em Atenas</strong>. Mulheres, estrangeiros (metecos) e escravos ficavam de fora — ou seja, a maioria da população não participava.</div>
+<h3>👩 As mulheres na Grécia</h3>
+<p>Em Atenas, as mulheres não tinham direitos políticos, não podiam estudar nem sair sozinhas. Em Esparta, tinham mais liberdade. Em ambas, o papel esperado era cuidar da casa e ter filhos.</p>
+<h3>🗡️ A conquista macedônica</h3>
+<p><strong>Alexandre, o Grande</strong> (rei da Macedônia) conquistou o Império Persa, o Egito e chegou até a Índia (séc. IV a.C.). Espalhou a cultura grega pelo mundo — esse período é chamado de <strong>helenismo</strong>.</p>
+</div>
+
+<div class="content-card">
+<h2>🎭 Cap. 12 - Religião e arte na Grécia Antiga (p. 138)</h2>
+<h3>🙏 Religião politeísta</h3>
+<p>Os gregos acreditavam em vários deuses que moravam no <strong>Monte Olimpo</strong>. Eram parecidos com humanos (sentiam ciúme, raiva, amor).</p>
+<ul>
+<li><strong>Zeus</strong>: rei dos deuses, deus do trovão.</li>
+<li><strong>Atena</strong>: deusa da sabedoria (protetora de Atenas).</li>
+<li><strong>Poseidon</strong>: deus dos mares.</li>
+<li><strong>Afrodite</strong>: deusa do amor.</li>
+<li>Faziam festas e jogos em honra aos deuses, como os <span class="highlight">Jogos Olímpicos</span> (começaram em 776 a.C., em Olímpia).</li>
+</ul>
+<h3>🎭 Teatro</h3>
+<p>Inventado na Grécia! Havia dois gêneros:</p>
+<ul>
+<li><strong>Tragédia</strong>: peças sérias sobre destino, deuses e sofrimento (Édipo, Antígona).</li>
+<li><strong>Comédia</strong>: peças engraçadas que criticavam políticos e costumes.</li>
+<li>Os atores usavam máscaras para representar diferentes personagens.</li>
+</ul>
+<h3>🏛️ Arquitetura e escultura</h3>
+<ul>
+<li>Templos com <strong>colunas</strong> (dórica, jônica, coríntia). O mais famoso é o <strong>Partenon</strong>, em Atenas.</li>
+<li>Escultores buscavam a <strong>beleza ideal</strong> e o realismo do corpo humano (Míron, Fídias).</li>
+</ul>
+<h3>🤔 O pensamento filosófico e as ciências</h3>
+<p>A Grécia foi o berço da <strong>filosofia</strong> ("amor à sabedoria"). Os filósofos questionavam o mundo usando a razão, não só a religião.</p>
+<ul>
+<li><strong>Sócrates</strong>: "Só sei que nada sei". Morreu condenado por "corromper a juventude".</li>
+<li><strong>Platão</strong>: aluno de Sócrates, fundou a Academia. Escreveu "A República".</li>
+<li><strong>Aristóteles</strong>: aluno de Platão, tutor de Alexandre. Estudiou lógica, biologia, ética.</li>
+<li><strong>Hipócrates</strong>: "pai da medicina". Criou o juramento que médicos fazem até hoje.</li>
+<li><strong>Pitágoras</strong>: matemático (teorema de Pitágoras).</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>🦅 Cap. 13 - Roma Antiga: formação e expansão (p. 150)</h2>
+<h3>🐺 A lenda da fundação</h3>
+<p>Rômulo e Remo, gêmeos amamentados por uma <strong>loba</strong>, fundaram Roma em <strong>753 a.C.</strong> às margens do rio Tibre. (Lenda! Na realidade, Roma nasceu da união de aldeias latinas e sabinas.)</p>
+<h3>👑 A Monarquia (753 a.C. - 509 a.C.)</h3>
+<p>Roma foi governada por <strong>7 reis</strong>. O último, Tarquínio, foi expulso porque era tirano. Fim da monarquia.</p>
+<h3>⚖️ A República (509 a.C. - 27 a.C.)</h3>
+<p>O poder passou a ser dividido:</p>
+<ul>
+<li><strong>Senado</strong>: formado por patrícios (ricos), era o órgão mais poderoso.</li>
+<li><strong>Cônsules</strong>: 2 governantes eleitos por 1 ano.</li>
+<li><strong>Tribunos da Plebe</strong>: defendiam os direitos dos plebeus.</li>
+</ul>
+<h3>⚔️ Patrícios vs Plebeus</h3>
+<p>Os <strong>plebeus</strong> (povo) lutaram por direitos. Conquistas importantes:</p>
+<ul>
+<li><span class="highlight">Lei das XII Tábuas</span> (450 a.C.): primeiras leis escritas de Roma (antes, os patrícios interpretavam as leis como queriam).</li>
+<li>Lei Canuleia: permitia casamento entre patrícios e plebeus.</li>
+<li>Lei Licínia: um dos cônsules poderia ser plebeu.</li>
+</ul>
+<h3>🗺️ A expansão territorial</h3>
+<p>Roma conquistou toda a Península Itálica, depois o Mediterrâneo ("Mare Nostrum" = "Nosso Mar").</p>
+<ul>
+<li><strong>Guerras Púnicas</strong> (264-146 a.C.): contra <strong>Cartago</strong>. Roma venceu e destruiu a cidade rival.</li>
+<li>Conquistou a Grécia, Egito, Gália (França), Hispânia (Espanha), parte da Bretanha (Inglaterra).</li>
+</ul>
+<h3>💰 Consequências da expansão</h3>
+<ul>
+<li><strong>Latifúndios</strong>: grandes propriedades rurais usando mão de obra escrava.</li>
+<li>Camponeses perderam terras → foram para Roma →形成了 "plebe urbana" miserável.</li>
+<li>Muitos escravos (prisioneiros de guerra).</li>
+<li>Crise social e política.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>👑 Cap. 14 - A Roma Imperial (p. 163)</h2>
+<h3>🏛️ Otávio Augusto e o Império</h3>
+<p>Em <strong>27 a.C.</strong>, Otávio Augusto concentrou todo o poder e virou o primeiro imperador. Começou a <span class="highlight">Pax Romana</span>: ~200 anos de paz, prosperidade e grandes obras (estradas, aquedutos, termas, Coliseu).</p>
+<div class="curiosity">💡 "Encontrei uma Roma de tijolos e deixei uma Roma de mármore" — frase famosa de Augusto.</div>
+<h3>✝️ O Cristianismo</h3>
+<ul>
+<li>Surgiu na <strong>Judeia</strong> (província romana) no séc. I d.C., com os ensinamentos de <strong>Jesus de Nazaré</strong>.</li>
+<li>Os cristãos acreditavam em um só Deus e que Jesus era o Messias. <strong>Não adoravam o imperador como deus</strong>, por isso foram <strong>perseguidos</strong> (jogados aos leões, crucificados, queimados).</li>
+<li>Se reuniam em catacumbas (túneis subterrâneos) para rezar em segredo.</li>
+<li><strong>Édito de Milão (313 d.C.)</strong>: imperador <strong>Constantino</strong> deu liberdade de culto aos cristãos.</li>
+<li><strong>Édito de Tessalônica (380 d.C.)</strong>: imperador <strong>Teodósio</strong> tornou o cristianismo a <strong>religião oficial</strong> de Roma.</li>
+</ul>
+<h3>📉 O declínio do Império Romano</h3>
+<ul>
+<li><strong>Crise do século III</strong>: inflação, corrupção, exército fraco, invasões de povos germânicos ("bárbaros").</li>
+<li><strong>Divisão do Império (395 d.C.)</strong>: Teodósio dividiu em <strong>Ocidente</strong> (capital Roma/Ravena) e <strong>Oriente</strong> (capital Constantinopla).</li>
+<li><strong>Queda do Império Romano do Ocidente (476 d.C.)</strong>: o último imperador, Rômulo Augústulo, foi deposto pelos germânicos. <span class="highlight">Fim da Idade Antiga e início da Idade Média.</span></li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>⛪ Cap. 15 - O mundo bizantino (p. 174)</h2>
+<p>O <strong>Império Bizantino</strong> foi a continuação do Império Romano do Oriente. Durou quase <strong>1000 anos</strong> (395-1453)!</p>
+<h3>🏙️ Constantinopla</h3>
+<ul>
+<li>Capital do Império Bizantino (hoje Istambul, na Turquia).</li>
+<li>Ficava no cruzamento entre Europa e Ásia → <strong>riquíssima</strong> pelo comércio.</li>
+<li>Tinha muralhas enormes que a protegeram por séculos.</li>
+</ul>
+<h3>👑 Justiniano (527-565)</h3>
+<p>O imperador mais importante:</p>
+<ul>
+<li>Construiu a <strong>Basílica de Santa Sofia</strong> (igreja enorme com cúpula).</li>
+<li>Criou o <span class="highlight">Corpus Juris Civilis</span> (conjunto de leis romanas organizadas) — base do direito ocidental até hoje.</li>
+<li>Tentou reconquistar o Ocidente (conseguiu parcialmente).</li>
+</ul>
+<h3>🎨 Cultura bizantina</h3>
+<ul>
+<li><strong>Mosaicos</strong>: obras de arte feitas com pedrinhas coloridas, retratando Jesus, Maria e imperadores.</li>
+<li><strong>Ícones</strong>: pinturas religiosas de santos. A "Questão dos Ícones" dividiu a igreja.</li>
+<li>Religião: <strong>cristianismo ortodoxo</strong> (diferente do católico romano).</li>
+<li>Caída em 1453, quando os turcos otomanos conquistaram Constantinopla.</li>
+</ul>
+</div>
+
+<div class="content-card">
+<h2>⚔️ Cap. 16 - Os reinos germânicos (p. 184)</h2>
+<p>Após a queda de Roma, povos germânicos (que os romanos chamavam de "bárbaros") fundaram vários reinos na Europa.</p>
+<h3>🪓 Os povos germânicos</h3>
+<ul>
+<li>Eram tribos como: <strong>visigodos, ostrogodos, francos, anglos, saxões, vândalos, burgúndios</strong>.</li>
+<li>Viviam da agricultura, pastoreio e guerra.</li>
+<li>Não tinham Estado organizado como Roma — eram governados por chefes guerreiros.</li>
+<li>Eram politeístas no início, depois se converteram ao cristianismo.</li>
+</ul>
+<h3>👑 O Reino Franco</h3>
+<p>O mais importante dos reinos germânicos, na atual França.</p>
+<ul>
+<li><strong>Clóvis</strong> (rei, séc. V): unificou os francos e se <strong>converteu ao cristianismo</strong> — isso deu apoio da Igreja ao seu governo.</li>
+<li><strong>Carlos Magno</strong> (rei, 768-814): o maior rei franco. Expandiu o reino, fundou escolas, protegeu a Igreja. Em 800, o Papa o coroou <strong>"Imperador do Ocidente"</strong>.</li>
+<li>Após sua morte, o império foi dividido entre seus netos (Tratado de Verdun, 843), originando o que viria a ser França, Alemanha e Itália.</li>
+</ul>
+<div class="curiosity">💡 Carlos Magno é considerado o "pai da Europa". Ele incentivou a educação e a cultura — período chamado de "Renascença Carolíngia".</div>
+</div>
+
+<div class="content-card">
+<h2>☪️ Cap. 17 - O nascimento do islamismo (p. 192)</h2>
+<h3>🏜️ Os povos da Arábia</h3>
+<p>Antes do islamismo, a Península Arábica era habitada por <strong>beduínos</strong> (nômades do deserto) e povos das cidades (como Meca e Medina). Eram <strong>politeístas</strong>: cada tribo tinha seus deuses. A <strong>Caaba</strong> (em Meca) abrigava 360 ídolos.</p>
+<h3>📖 Maomé e o islamismo</h3>
+<ul>
+<li><strong>Maomé</strong> (570-632) nasceu em Meca. Aos 40 anos, disse ter recebido revelações do anjo Gabriel, transmitindo a mensagem de <strong>Alá</strong> (Deus em árabe).</li>
+<li>Começou a pregar o monoteísmo, mas foi perseguido em Meca.</li>
+<li><span class="highlight">Hégira (622 d.C.)</span>: fuga de Maomé de Meca para Medina. <strong>Marco inicial do calendário islâmico</strong>.</li>
+<li>Retornou a Meca em 630 e destruiu os ídolos da Caaba, transformando-a no templo mais sagrado do islamismo.</li>
+</ul>
+<h3>📗 O Alcorão</h3>
+<p>Livro sagrado do islamismo, contém as revelações de Alá a Maomé. Os muçulmanos também respeitam a <strong>Tora</strong> e os <strong>Evangelhos</strong> (consideram Moisés e Jesus profetas, mas Maomé é o último e maior).</p>
+<h3>🌍 O Império Muçulmano</h3>
+<p>Após a morte de Maomé (632), os <strong>califas</strong> (sucessores) expandiram o islamismo:</p>
+<ul>
+<li>Conquistaram a Península Arábica, Pérsia, Egito, Norte da África, Península Ibérica (Espanha/Portugal) e chegaram até a Índia.</li>
+<li><strong>Expansão turco-otomana</strong>: séculos depois, os turcos tomaram Constantinopla (1453) e formaram o Império Otomano.</li>
+</ul>
+<h3>🔬 Cultura e ciências no mundo muçulmano</h3>
+<ul>
+<li>Preservaram e traduziram obras gregas (Aristóteles, Platão) que tinham sido perdidas na Europa.</li>
+<li>Desenvolveram a <strong>álgebra</strong> (palavra de origem árabe), os <span class="highlight">algarismos arábicos</span> (que usamos hoje: 0, 1, 2, 3...) e a astronomia.</li>
+<li>Avanços na medicina (Avicena), química e arquitetura (mesquitas com cúpulas e minaretes).</li>
+<li>A <strong>mulher no islã</strong>: o Alcorão deu direitos (herança, divórcio) que mulheres de outras culturas não tinham na época, mas a sociedade permaneceu patriarcal.</li>
+</ul>
+</div>
+
+</div>
+
+<div id="flashcards" class="section">
+<p style="text-align:center;margin-bottom:25px;font-weight:600;color:#4b5563">💡 Clique no cartão para virar e ver a resposta!</p>
+<div class="flashcard-container" id="flashcard-container"></div>
+</div>
+
+<div id="quiz" class="section">
+<p style="margin-bottom:25px;font-weight:600;color:#4b5563">📝 Responda com calma. O sistema corrige na hora!</p>
+<div id="quiz-container"></div>
+<button class="btn-finish" id="btn-finish" onclick="checkQuiz()">Verificar Minhas Respostas</button>
+<div id="quiz-result"></div>
+</div>
+
+</div>
+
+<script>
+function showSection(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active')}
+
+const flashcardsData=[
+{q:"O que é a teoria evolucionista?",a:"Proposta por Darwin: os seres vivos se transformam ao longo do tempo por seleção natural. Humanos e macacos têm um ancestral comum."},
+{q:"Qual espécie humana foi a primeira a usar o fogo e sair da África?",a:"Homo erectus, há cerca de 1,8 milhão de anos."},
+{q:"O que foi a Revolução Agrícola?",a:"Quando os humanos aprenderam a plantar e criar animais, tornando-se sedentários (fim do nomadismo)."},
+{q:"Qual a diferença entre Paleolítico e Neolítico?",a:"Paleolítico: pedra lascada, nômades, caçadores-coletores. Neolítico: pedra polida, sedentários, agricultura."},
+{q:"O que são sambaquis?",a:"Montes feitos de conchas, ossos e restos de comida, construídos por povos do litoral brasileiro há milhares de anos."},
+{q:"Quem foi Luzia?",a:"O crânio feminino mais antigo das Américas (~12 mil anos), encontrado em Lagoa Santa (MG)."},
+{q:"Onde fica São Raimundo Nonato e por que é importante?",a:"No Piauí. A arqueóloga Niède Guidon encontrou vestígios de até 50 mil anos, o que pode mudar a história da ocupação da América."},
+{q:"O que os maias inventaram antes dos europeus?",a:"O número zero e calendários solares muito precisos."},
+{q:"Qual era a capital dos astecas?",a:"Tenochtitlán, construída em uma ilha no lago Texcoco (hoje Cidade do México)."},
+{q:"Como os incas registravam informações sem escrita?",a:"Usavam quipus: cordões com nós que representavam números e dados."},
+{q:"Entre quais rios ficava a Mesopotâmia?",a:"Tigre e Eufrates (no atual Iraque)."},
+{q:"O que foi o Código de Hamurábi?",a:"Um dos primeiros conjuntos de leis escritas, baseado em 'olho por olho, dente por dente'."},
+{q:"Qual foi a grande contribuição dos fenícios?",a:"O alfabeto fenício (22 letras), base do alfabeto grego e do nosso."},
+{q:"O que os persas tinham de diferente dos outros impérios?",a:"Eram tolerantes: respeitavam a religião e os costumes dos povos dominados."},
+{q:"Quais invenções importantes vieram da China antiga?",a:"Papel, pólvora, bússola e seda."},
+{q:"O que são castas na Índia?",a:"Divisão social rígida e hereditária: brâmanes, xatrias, vaixias, sudras e os 'intocáveis'."},
+{q:"Quem fundou o budismo?",a:"Siddhartha Gautama (Buda), por volta de 560 a.C., na Índia."},
+{q:"Por que Heródoto disse que 'o Egito é uma dádiva do Nilo'?",a:"Porque sem as cheias do Nilo e o limo fértil, a civilização egípcia não teria existido."},
+{q:"O que era o faraó?",a:"O rei do Egito, considerado um deus vivo com poder absoluto."},
+{q:"Para que serviam as pirâmides?",a:"Eram túmulos dos faraós, para proteger o corpo mumificado na vida após a morte."},
+{q:"Qual a diferença entre Esparta e Atenas?",a:"Esparta: militarista, oligarquia. Atenas: berço da democracia, valorizava arte e filosofia."},
+{q:"Quem podia votar na democracia de Atenas?",a:"Apenas homens, adultos, livres e nascidos em Atenas. Mulheres, estrangeiros e escravos não podiam."},
+{q:"Quem foram os três grandes filósofos gregos?",a:"Sócrates, Platão e Aristóteles."},
+{q:"O que foi a Pax Romana?",a:"Período de ~200 anos de paz e prosperidade no Império Romano, iniciado por Otávio Augusto."},
+{q:"O que foi o Édito de Milão (313 d.C.)?",a:"Lei do imperador Constantino que deu liberdade de culto aos cristãos."},
+{q:"Quando caiu o Império Romano do Ocidente?",a:"Em 476 d.C., com a deposição do último imperador pelos povos germânicos."},
+{q:"Qual foi a capital do Império Bizantino?",a:"Constantinopla (hoje Istambul, na Turquia)."},
+{q:"O que Justiniano criou que usamos até hoje?",a:"O Corpus Juris Civilis, base do direito ocidental moderno."},
+{q:"Quem foi Carlos Magno?",a:"Rei franco que unificou grande parte da Europa e foi coroado imperador pelo Papa em 800."},
+{q:"O que foi a Hégira?",a:"A fuga de Maomé de Meca para Medina em 622 d.C., marco inicial do calendário islâmico."},
+{q:"Qual o livro sagrado do islamismo?",a:"O Alcorão, com as revelações de Alá a Maomé."},
+{q:"Qual povo germânico fundou o reino mais importante da Europa medieval?",a:"Os francos, com Clóvis e depois Carlos Magno."}
+];
+
+const fcContainer=document.getElementById('flashcard-container');
+flashcardsData.forEach(c=>{const d=document.createElement('div');d.className='flashcard';d.innerHTML=`<div class="flashcard-inner"><div class="flashcard-front">${c.q}</div><div class="flashcard-back">${c.a}</div></div>`;d.addEventListener('click',()=>d.classList.toggle('flipped'));fcContainer.appendChild(d)});
+
+const quizData=[
+{q:"1. Segundo a teoria evolucionista, humanos e macacos atuais:",options:["Um veio do outro","Têm um ancestral comum","São da mesma espécie","Não têm relação"],answer:1},
+{q:"2. O que marcou a transição do Paleolítico para o Neolítico?",options:["Descoberta do fogo","Revolução Agrícola","Invenção da escrita","Uso do ferro"],answer:1},
+{q:"3. Os sambaquis foram construídos por povos que viviam:",options:["No sertão nordestino","No litoral brasileiro","Na Amazônia","Nos Andes"],answer:1},
+{q:"4. Qual civilização americana inventou o número zero?",options:["Astecas","Incas","Maias","Chavín"],answer:2},
+{q:"5. Os quipus eram usados pelos:",options:["Maias","Astecas","Incas","Fenícios"],answer:2},
+{q:"6. A escrita cuneiforme foi criada pelos:",options:["Egípcios","Sumérios","Hebreus","Chineses"],answer:1},
+{q:"7. O alfabeto fenício é importante porque:",options:["Foi o primeiro alfabeto do mundo","É a base do nosso alfabeto","Era usado apenas no Egito","Tinha 100 letras"],answer:1},
+{q:"8. O sistema de castas é característico de qual civilização?",options:["China","Egito","Índia","Pérsia"],answer:2},
+{q:"9. Quem fundou o budismo?",options:["Confúcio","Maomé","Siddhartha Gautama","Moisés"],answer:2},
+{q:"10. Por que o Nilo era vital para o Egito?",options:["Servia apenas para transporte","Suas cheias deixavam a terra fértil","Era fonte de ouro","Separava o Egito de inimigos"],answer:1},
+{q:"11. As pirâmides do Egito serviam como:",options:["Templos religiosos","Túmulos dos faraós","Forte militar","Mercado"],answer:1},
+{q:"12. A democracia ateniense era limitada porque:",options:["Só ricos votavam","Só homens livres nascidos em Atenas votavam","Só mulheres votavam","Todos votavam"],answer:1},
+{q:"13. Quem foi o tutor de Alexandre, o Grande?",options:["Sócrates","Platão","Aristóteles","Pitágoras"],answer:2},
+{q:"14. A Lei das XII Tábuas foi importante porque:",options:["Aboliu a escravidão","Foram as primeiras leis escritas de Roma","Deu poder aos escravos","Criou o Império"],answer:1},
+{q:"15. Quem foi o primeiro imperador romano?",options:["Júlio César","Otávio Augusto","Nero","Constantino"],answer:1},
+{q:"16. O Édito de Milão (313 d.C.) concedeu:",options:["Fim da escravidão","Liberdade de culto aos cristãos","Divisão do império","Poder ao senado"],answer:1},
+{q:"17. A queda do Império Romano do Ocidente ocorreu em:",options:["313 d.C.","395 d.C.","476 d.C.","800 d.C."],answer:2},
+{q:"18. A capital do Império Bizantino era:",options:["Roma","Atenas","Constantinopla","Meca"],answer:2},
+{q:"19. Carlos Magno foi coroado imperador em:",options:["476","622","800","1453"],answer:2},
+{q:"20. A Hégira (622 d.C.) marca:",options:["Nascimento de Maomé","Fuga de Maomé para Medina","Construção de Meca","Fim do islamismo"],answer:1},
+{q:"21. O livro sagrado do islamismo é:",options:["Bíblia","Torá","Alcorão","Vedas"],answer:2},
+{q:"22. Qual povo germânico fundou o reino mais importante na Europa?",options:["Visigodos","Vândalos","Francos","Anglos"],answer:2},
+{q:"23. Niède Guidon é famosa por pesquisas em:",options:["Lagoa Santa","São Raimundo Nonato","Marajó","Machu Picchu"],answer:1},
+{q:"24. O Código de Hamurábi é famoso por:",options:["Abolir escravidão","'Olho por olho, dente por dente'","Criar democracia","Fundar o Egito"],answer:1},
+{q:"25. Os bizantinos preservaram a cultura:",options:["Chinesa","Indiana","Greco-romana","Asteca"],answer:2}
+];
+
+const quizContainer=document.getElementById('quiz-container');
+quizData.forEach((item,index)=>{const qDiv=document.createElement('div');qDiv.className='quiz-question';qDiv.innerHTML=`<h3>${item.q}</h3>`;item.options.forEach((opt,optIndex)=>{const label=document.createElement('label');label.className='quiz-option';label.innerHTML=`<input type="radio" name="q${index}" value="${optIndex}" style="margin-right:10px"> ${opt}`;label.addEventListener('click',()=>{qDiv.querySelectorAll('.quiz-option').forEach(l=>l.classList.remove('selected'));label.classList.add('selected')});qDiv.appendChild(label)});quizContainer.appendChild(qDiv)});
+
+function checkQuiz(){let score=0,answeredAll=true;quizData.forEach((item,index)=>{const selected=document.querySelector(`input[name="q${index}"]:checked`);const questionDiv=document.querySelectorAll('.quiz-question')[index];if(!selected){answeredAll=false}else{const selectedValue=parseInt(selected.value);const options=questionDiv.querySelectorAll('.quiz-option');options.forEach((opt,i)=>{opt.classList.remove('correct','wrong');if(i===item.answer)opt.classList.add('correct')});if(selectedValue===item.answer){score++}else{options[selectedValue].classList.add('wrong')}}});if(!answeredAll){alert("Ops, Davi! Você esqueceu de responder alguma pergunta.");return}const resultDiv=document.getElementById('quiz-result');resultDiv.style.display='block';if(score===quizData.length){resultDiv.style.background='#dcfce7';resultDiv.style.color='#166534';resultDiv.innerHTML=`🎉 UAU! Você acertou ${score} de ${quizData.length}! Pronto para a prova!`}else if(score>=quizData.length/2){resultDiv.style.background='#fef3c7';resultDiv.style.color='#92400e';resultDiv.innerHTML=`👏 Muito bom! Acertou ${score} de ${quizData.length}. Revise os flashcards!`}else{resultDiv.style.background='#fee2e2';resultDiv.style.color='#991b1b';resultDiv.innerHTML=`💪 Vamos treinar mais! Acertou ${score} de ${quizData.length}. Volte aos resumos!`};document.getElementById('btn-finish').disabled=true;document.getElementById('btn-finish').style.opacity='0.6'}
+</script>
 </body>
 </html>

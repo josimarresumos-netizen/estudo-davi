@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão História 6º Ano - Davi</title>
+    <style>
+        :root { --bg: #f0f4f8; --primary: #1e3a8a; --secondary: #dc2626; --accent: #2563eb; --success: #16a34a; --text: #1f2937; --card-bg: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 50px; }
+        header { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 25px 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { font-size: 1.8rem; margin-bottom: 5px; }
+        nav { display: flex; justify-content: center; background: var(--card-bg); padding: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; gap: 10px; flex-wrap: wrap; }
+        nav button { background: none; border: none; padding: 12px 20px; font-size: 1rem; cursor: pointer; color: var(--text); font-weight: 600; border-radius: 8px; transition: all 0.3s; }
+        nav button:hover { background: #e0e7ff; color: var(--primary); }
+        nav button.active { background: var(--primary); color: white; }
+        .container { max-width: 900px; margin: 25px auto; padding: 0 20px; }
+        .section { display: none; animation: fadeIn 0.4s ease-out; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .content-card { background: var(--card-bg); border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--accent); }
+        .content-card h2 { color: var(--primary); margin-bottom: 15px; font-size: 1.4rem; }
+        .content-card h3 { color: var(--secondary); margin: 20px 0 10px 0; font-size: 1.1rem; }
+        .content-card ul { margin-left: 25px; margin-bottom: 15px; }
+        .highlight { background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #92400e; }
+        .flashcard-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .flashcard { width: 100%; max-width: 350px; height: 220px; perspective: 1000px; cursor: pointer; }
+        .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); font-size: 1.1rem; }
+        .flashcard-front { background: var(--accent); color: white; font-weight: 700; }
+        .flashcard-back { background: var(--card-bg); color: var(--text); transform: rotateY(180deg); border: 2px solid var(--accent); }
+        .quiz-question { background: var(--card-bg); padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .quiz-question h3 { margin-bottom: 15px; font-size: 1.15rem; color: var(--primary); }
+        .quiz-option { display: block; background: #f3f4f6; padding: 14px; margin: 10px 0; border-radius: 8px; cursor: pointer; transition: 0.2s; border: 2px solid transparent; }
+        .quiz-option:hover { background: #e5e7eb; }
+        .quiz-option.selected { background: #dbeafe; border-color: var(--accent); }
+        .quiz-option.correct { background: #dcfce7; border-color: var(--success); }
+        .quiz-option.wrong { background: #fee2e2; border-color: var(--secondary); }
+        .btn-finish { background: var(--primary); color: white; border: none; padding: 14px 30px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: 700; width: 100%; margin-top: 10px; transition: 0.3s; }
+        .btn-finish:hover { background: #1e40af; }
+        .btn-finish:disabled { opacity: 0.6; cursor: not-allowed; }
+        #quiz-result { margin-top: 25px; font-size: 1.2rem; font-weight: 700; text-align: center; padding: 20px; border-radius: 12px; display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 Missão História: Rumo à Recuperação!</h1>
+        <p>Fala, Davi! Bora dominar esse conteúdo do 6º ano? Escolha uma aba abaixo.</p>
+    </header>
+    <nav>
+        <button class="active" onclick="showSection('conteudos', this)">📚 Conteúdos</button>
+        <button onclick="showSection('flashcards', this)">🧠 Flashcards</button>
+        <button onclick="showSection('quiz', this)">✍️ Avaliação</button>
+    </nav>
+    <div class="container">
+        <div id="conteudos" class="section active">
+            <div class="content-card">
+                <h2>🌍 1. As Primeiras Sociedades</h2>
+                <p>No começo, os humanos eram <strong>nômades</strong>. A grande mudança foi a <span class="highlight">Revolução Agrícola</span>: aprenderam a plantar e criar animais, tornando-se <strong>sedentários</strong> (com moradia fixa).</p>
+            </div>
+            <div class="content-card">
+                <h2>🏺 2. Mesopotâmia e Egito Antigo</h2>
+                <h3>Mesopotâmia</h3>
+                <ul><li>Ficava entre os rios <strong>Tigre e Eufrates</strong>.</li><li>Criaram a <strong>escrita cuneiforme</strong> (em placas de argila).</li><li><strong>Código de Hamurábi:</strong> "Olho por olho, dente por dente".</li></ul>
+                <h3>Egito Antigo</h3>
+                <ul><li>O rio <strong>Nilo</strong> era a vida. O <strong>Faraó</strong> era o rei e considerado um deus.</li><li>Construíram as <strong>Pirâmides</strong> e usavam a <strong>escrita hieroglífica</strong>.</li></ul>
+            </div>
+            <div class="content-card">
+                <h2>🏛️ 3. Grécia Antiga</h2>
+                <p>A Grécia era formada por <strong>Pólis</strong> (cidades-Estado) independentes.</p>
+                <ul><li><strong>Atenas:</strong> Famosa pela <strong>Democracia</strong>. <em>Atenção:</em> só votavam homens, adultos, livres e nascidos em Atenas.</li><li><strong>Esparta:</strong> Focada na guerra e disciplina militar.</li></ul>
+            </div>
+            <div class="content-card">
+                <h2>🦅 4. Roma Antiga</h2>
+                <h3>República e Sociedade</h3>
+                <ul><li><strong>Patrícios:</strong> Elite rica e poderosa.</li><li><strong>Plebeus:</strong> O povo comum, que lutou por direitos (Lei das Doze Tábuas).</li><li><strong>Revolta de Espártaco (73 a.C.):</strong> Escravo gladiador que liderou uma enorme revolta.</li></ul>
+                <h3>O Império e a Pax Romana</h3>
+                <ul><li><strong>Otávio Augusto</strong> foi o primeiro imperador, iniciando a <span class="highlight">Pax Romana</span> (paz, obras públicas e prosperidade).</li><li><strong>Romanização:</strong> Roma espalhava sua cultura e o <strong>latim</strong> (origem do português).</li></ul>
+            </div>
+            <div class="content-card">
+                <h2>✝️ 5. Cristianismo e Queda de Roma</h2>
+                <ul><li>Cristãos foram <strong>perseguidos</strong> no início por não adorarem o imperador.</li><li><strong>Édito de Milão (313 d.C.):</strong> Imperador Constantino deu liberdade de culto aos cristãos.</li><li><strong>Queda de Roma (476 d.C.):</strong> O Império do Ocidente caiu com as invasões dos <strong>povos germânicos</strong>, iniciando a Idade Média.</li></ul>
+            </div>
+            <div class="content-card">
+                <h2>🏰 6. Idade Média: Bizâncio, Feudalismo e Islã</h2>
+                <h3>Império Bizantino</h3>
+                <p>A parte <strong>Oriental</strong> sobreviveu por 1000 anos! Capital: <strong>Constantinopla</strong> (rica e no cruzamento de rotas comerciais).</p>
+                <h3>Feudalismo</h3>
+                <p>Sistema baseado na <strong>terra (feudo)</strong>. Sociedade: Clero, Nobreza e Servos. Os servos não eram escravos, mas estavam <strong>presos à terra</strong> e deviam obrigações (ex: corveia).</p>
+                <h3>Cultura Islâmica</h3>
+                <p>Surgiu na Península Arábica (séc. VII) com o profeta <strong>Maomé</strong>. Livro sagrado: <strong>Alcorão</strong>.</p>
+            </div>
+        </div>
+        <div id="flashcards" class="section">
+            <p style="text-align: center; margin-bottom: 25px; font-weight: 600; color: #4b5563;">💡 Clique no cartão para virar e ver a resposta!</p>
+            <div class="flashcard-container" id="flashcard-container"></div>
+        </div>
+        <div id="quiz" class="section">
+            <p style="margin-bottom: 25px; font-weight: 600; color: #4b5563;">📝 Responda com calma. O sistema corrige na hora!</p>
+            <div id="quiz-container"></div>
+            <button class="btn-finish" id="btn-finish" onclick="checkQuiz()">Verificar Minhas Respostas</button>
+            <div id="quiz-result"></div>
+        </div>
+    </div>
+    <script>
+        function showSection(sectionId, btnElement) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if(btnElement) btnElement.classList.add('active');
+        }
+        const flashcardsData = [
+            { q: "O que foi a Revolução Agrícola?", a: "Quando os humanos aprenderam a plantar e criar animais, tornando-se sedentários." },
+            { q: "Onde ficava a Mesopotâmia?", a: "Entre os rios Tigre e Eufrates. Lá surgiu a escrita cuneiforme." },
+            { q: "Quem era o Faraó no Egito?", a: "O rei supremo, considerado um deus na Terra." },
+            { q: "Quem podia votar na democracia de Atenas?", a: "Apenas homens, adultos, livres e nascidos em Atenas." },
+            { q: "Qual a diferença entre Patrícios e Plebeus?", a: "Patrícios eram a elite rica. Plebeus eram o povo comum que lutou por direitos." },
+            { q: "Quem foi Espártaco?", a: "Um escravo gladiador que liderou uma grande revolta contra Roma em 73 a.C." },
+            { q: "O que foi a Pax Romana?", a: "Um longo período de paz, estabilidade e prosperidade no Império Romano." },
+            { q: "O que foi o Édito de Milão (313 d.C.)?", a: "Lei que concedeu liberdade de culto aos cristãos, acabando com as perseguições." },
+            { q: "O que marcou a queda do Império Romano do Ocidente (476 d.C.)?", a: "As invasões dos povos germânicos, iniciando a Idade Média." },
+            { q: "O que era o Feudalismo?", a: "Sistema baseado na posse da terra (feudo) e no trabalho dos servos." },
+            { q: "O que era a 'corveia' no feudalismo?", a: "A obrigação do servo de trabalhar de graça nas terras do senhor feudal." },
+            { q: "Qual a capital do Império Bizantino?", a: "Constantinopla, cidade rica no cruzamento de rotas comerciais." }
+        ];
+        const fcContainer = document.getElementById('flashcard-container');
+        flashcardsData.forEach(card => {
+            const div = document.createElement('div');
+            div.className = 'flashcard';
+            div.innerHTML = `<div class="flashcard-inner"><div class="flashcard-front">${card.q}</div><div class="flashcard-back">${card.a}</div></div>`;
+            div.addEventListener('click', () => div.classList.toggle('flipped'));
+            fcContainer.appendChild(div);
+        });
+        const quizData = [
+            { q: "1. Qual mudança permitiu aos humanos fixar moradia (sedentarismo)?", options: ["Descoberta do fogo", "Revolução Agrícola", "Invenção da roda", "Escrita"], answer: 1 },
+            { q: "2. A escrita da Mesopotâmia, feita em argila, chamava-se:", options: ["Hieroglífica", "Alfabeto Fenício", "Cuneiforme", "Latim"], answer: 2 },
+            { q: "3. Na democracia de Atenas, quem era excluído?", options: ["Apenas estrangeiros", "Mulheres, escravos e estrangeiros", "Todos os pobres", "Ninguém"], answer: 1 },
+            { q: "4. Principal conquista dos plebeus na República Romana:", options: ["Escravizar patrícios", "Leis das Doze Tábuas (leis escritas)", "Fim do exército", "Proibição do comércio"], answer: 1 },
+            { q: "5. O que caracterizou a 'Pax Romana'?", options: ["Guerras constantes", "Estabilidade, obras públicas e prosperidade", "Abolição da escravidão", "Divisão imediata do império"], answer: 1 },
+            { q: "6. O Édito de Milão (313 d.C.) foi importante porque:", options: ["Proibiu o cristianismo", "Concedeu liberdade de culto aos cristãos", "Derrubou o imperador", "Criou o feudalismo"], answer: 1 },
+            { q: "7. A queda do Império Romano do Ocidente (476 d.C.) foi causada por:", options: ["Invasões dos povos germânicos", "Peste negra", "Revolta de Espártaco", "Descoberta da América"], answer: 0 },
+            { q: "8. No feudalismo, os servos eram:", options: ["Escravos vendáveis", "Camponeses livres das cidades", "Presos à terra, devendo obrigações ao senhor", "Donos dos castelos"], answer: 2 },
+            { q: "9. A capital do Império Bizantino era:", options: ["Roma", "Atenas", "Constantinopla", "Meca"], answer: 2 },
+            { q: "10. O livro sagrado do Islamismo é o:", options: ["Bíblia", "Torá", "Alcorão", "Vedas"], answer: 2 }
+        ];
+        const quizContainer = document.getElementById('quiz-container');
+        quizData.forEach((item, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-question';
+            qDiv.innerHTML = `<h3>${item.q}</h3>`;
+            item.options.forEach((opt, optIndex) => {
+                const label = document.createElement('label');
+                label.className = 'quiz-option';
+                label.innerHTML = `<input type="radio" name="q${index}" value="${optIndex}" style="margin-right: 10px;"> ${opt}`;
+                label.addEventListener('click', () => {
+                    qDiv.querySelectorAll('.quiz-option').forEach(l => l.classList.remove('selected'));
+                    label.classList.add('selected');
+                });
+                qDiv.appendChild(label);
+            });
+            quizContainer.appendChild(qDiv);
+        });
+        function checkQuiz() {
+            let score = 0, answeredAll = true;
+            quizData.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const questionDiv = document.querySelectorAll('.quiz-question')[index];
+                if (!selected) { answeredAll = false; }
+                else {
+                    const selectedValue = parseInt(selected.value);
+                    const options = questionDiv.querySelectorAll('.quiz-option');
+                    options.forEach((opt, i) => {
+                        opt.classList.remove('correct', 'wrong');
+                        if (i === item.answer) opt.classList.add('correct');
+                    });
+                    if (selectedValue === item.answer) { score++; }
+                    else { options[selectedValue].classList.add('wrong'); }
+                }
+            });
+            if (!answeredAll) { alert("Ops, Davi! Você esqueceu de responder alguma pergunta."); return; }
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.style.display = 'block';
+            if (score === quizData.length) { resultDiv.style.background = '#dcfce7'; resultDiv.style.color = '#166534'; resultDiv.innerHTML = `🎉 UAU! Você acertou ${score} de ${quizData.length}! Pronto para a prova!`; }
+            else if (score >= quizData.length / 2) { resultDiv.style.background = '#fef3c7'; resultDiv.style.color = '#92400e'; resultDiv.innerHTML = `👏 Muito bom! Acertou ${score} de ${quizData.length}. Revise os flashcards!`; }
+            else { resultDiv.style.background = '#fee2e2'; resultDiv.style.color = '#991b1b'; resultDiv.innerHTML = `💪 Vamos treinar mais! Acertou ${score} de ${quizData.length}. Volte aos resumos!`; }
+            document.getElementById('btn-finish').disabled = true;
+            document.getElementById('btn-finish').style.opacity = '0.6';
+        }
+    </script>
+</body>
+</html>
